@@ -13,7 +13,8 @@
   <a href="https://voicehue.com/voices">Voice library</a> ·
   <a href="https://voicehue.com/developers">Developers</a> ·
   <a href="https://voicehue.com/openapi.json">OpenAPI</a> ·
-  <a href="https://voicehue.com/llms.txt">llms.txt</a>
+  <a href="https://voicehue.com/llms.txt">llms.txt</a> ·
+  <a href="https://github.com/voicehue/voicehue-chatgpt-app">ChatGPT app</a>
 </p>
 
 ---
