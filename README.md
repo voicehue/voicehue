@@ -57,6 +57,10 @@ curl https://voicehue.com/v1/audio/speech \
 
 More in [`examples/`](examples): [Python](examples/python/speech.py), [Node.js](examples/node/speech.mjs), [curl](examples/curl/speech.sh) and [MCP client config](examples/mcp/README.md).
 
+## Agent Skill (voicehue-tts)
+
+The [voicehue-tts skill](skills/voicehue-tts/) gives AI coding agents a complete voice production workflow: 600+ voices, MP3/WAV output, podcast dialogues, and long-text jobs. Learn more in the [agent skill guide](https://voicehue.com/developers#agent-skill).
+
 ## Links
 
 - Website: https://voicehue.com
