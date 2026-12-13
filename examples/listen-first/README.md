@@ -2,6 +2,8 @@
 
 ## English
 
+Compare two voices reading the same message in these [loudness-matched reminder samples](library/README.md).
+
 [The blue scarf](scarf.md) is the full lesson. Listen to the standalone English story with [Sarah, 11 seconds](https://raw.githubusercontent.com/voicehue/voicehue/main/examples/listen-first/scarf.m4a).
 
 ## Français
