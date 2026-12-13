@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "VoiceHue • Check a regional voice before synthesis",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Check regional voice availability by tier. Exact tags match the requested region, while generic tags identify only the base language. Regional subtags are also counted. Zero rows are valid. No audio is generated."
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "English (United Kingdom) • standard",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://voicehue.com/v1/voices?language=en-GB&tier=standard",
+          "protocol": "https",
+          "host": ["voicehue", "com"],
+          "path": ["v1", "voices"],
+          "query": [
+            {"key": "language", "value": "en-GB"},
+            {"key": "tier", "value": "standard"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "German (Austria) • standard",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://voicehue.com/v1/voices?language=de-AT&tier=standard",
+          "protocol": "https",
+          "host": ["voicehue", "com"],
+          "path": ["v1", "voices"],
+          "query": [
+            {"key": "language", "value": "de-AT"},
+            {"key": "tier", "value": "standard"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "German (Austria) • premium",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://voicehue.com/v1/voices?language=de-AT&tier=premium",
+          "protocol": "https",
+          "host": ["voicehue", "com"],
+          "path": ["v1", "voices"],
+          "query": [
+            {"key": "language", "value": "de-AT"},
+            {"key": "tier", "value": "premium"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Hindi (India) • standard",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://voicehue.com/v1/voices?language=hi-IN&tier=standard",
+          "protocol": "https",
+          "host": ["voicehue", "com"],
+          "path": ["v1", "voices"],
+          "query": [
+            {"key": "language", "value": "hi-IN"},
+            {"key": "tier", "value": "standard"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Portuguese (Brazil) • standard",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://voicehue.com/v1/voices?language=pt-BR&tier=standard",
+          "protocol": "https",
+          "host": ["voicehue", "com"],
+          "path": ["v1", "voices"],
+          "query": [
+            {"key": "language", "value": "pt-BR"},
+            {"key": "tier", "value": "standard"}
+          ]
+        }
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const tag=pm.request.url.query.get(\"language\").toLowerCase();",
+          "const tier=pm.request.url.query.get(\"tier\");",
+          "const base=tag.split(\"-\")[0];",
+          "pm.test(\"Public catalogue returns HTTP 200\",()=>pm.response.to.have.status(200));",
+          "const response=pm.response.json();",
+          "pm.test(\"Expected list envelope\",()=>{",
+          "    pm.expect(response.object).to.equal(\"list\");",
+          "    pm.expect(response.data).to.be.an(\"array\");",
+          "});",
+          "const rows=response.data;",
+          "pm.test(\"Each result has a distinct ID and the requested tier\",()=>{",
+          "    const ids=new Set();",
+          "    for(const row of rows){",
+          "        pm.expect(row.id).to.be.a(\"string\");",
+          "        pm.expect(row.id.trim()).to.not.equal(\"\");",
+          "        pm.expect(ids.has(row.id)).to.equal(false);",
+          "        ids.add(row.id);",
+          "        pm.expect(row.tier).to.equal(tier);",
+          "    }",
+          "});",
+          "const tags=rows.map(v=>v.language.toLowerCase().replace(/_/g,\"-\"));",
+          "pm.test(\"Only the requested tag, its subtags or its base language\",()=>{",
+          "    for(const x of tags)pm.expect(x===tag||x.startsWith(tag+\"-\")||x===base).to.equal(true);",
+          "});",
+          "const exact=tags.filter(x=>x===tag).length;",
+          "const generic=tags.filter(x=>x===base).length;",
+          "const extended=tags.filter(x=>x.startsWith(tag+\"-\")).length;",
+          "console.log(tag,tier,\"exact\",exact,\"base\",generic,\"subtags\",extended);",
+          "if(!exact)console.warn(\"No exact tag. Check the selected voice before relying on a regional pronunciation.\");"
+        ]
+      }
+    }
+  ]
+}
