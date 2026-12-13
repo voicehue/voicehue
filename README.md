@@ -23,6 +23,8 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 
 ## On the website
 
+Try the [Night market workshop](examples/night-market/README.md) to check whether listeners hear Gate 4 or Gate 14 in a spoken announcement.
+
 - For standard cloud voices, guests can convert up to 1,000 characters at a time and 2,000 a day. A signed-in free account can convert up to 3,000 at a time and 6,000 a day. Shared limits can also apply.
 - Browse the [voice library](https://voicehue.com/voices) to check the available languages and whether a voice is Standard or Premium. When available, the guest Premium trial allows up to 200 characters in total or 3 requests per UTC day, whichever limit you reach first. Eligible accounts share their daily Premium trial across the website and API.
 - The document reader opens the original file in your browser. Cloud synthesis sends passages of text, sometimes ahead of playback. Audio may be cached. Audio and excerpts can appear in your history, including cloud history on eligible accounts.

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:">
+<title>Night market listening card · VoiceHue</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#123f35;--lime:#e3ed83;--line:#dbd9c9;--muted:#52665c}
+body{margin:0;background:#f6f2e5;color:var(--pine);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--pine);color:#fffbed;border-bottom:5px solid var(--lime)}
+.wrap,main{max-width:1000px;margin:auto;padding:28px 24px}
+.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--lime);font-size:.8rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;font-weight:normal;margin:0;line-height:1.1}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:22px 0 10px}
+h2{font-size:1.8rem}
+p{margin:8px 0}
+.key{background:#edf0ba;padding:14px 18px;border-radius:10px}
+.actions,.top,.row,label.count{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.actions{margin:22px 0;flex-wrap:wrap}
+.actions div{display:flex;gap:8px;flex-wrap:wrap}
+button,input{font:inherit;color:inherit}
+button,input::file-selector-button{border:1px solid var(--pine);background:transparent;border-radius:7px;padding:10px 14px;font-weight:650;cursor:pointer}
+#example{background:var(--pine);color:white}
+button:hover,input::file-selector-button:hover{box-shadow:0 0 0 3px #c6d567}
+:focus-visible{outline:3px solid #ba5500;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{background:#fffdf6;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.top{margin-bottom:16px}
+.badge{background:var(--lime);padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:700}
+small,.note{color:var(--muted);font-size:.9rem}
+input[type=file],audio{display:block;width:100%;margin:10px 0 14px}
+input[type=file]{font-size:.9rem}
+input::file-selector-button{margin-right:10px}
+fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}
+legend{font-weight:750;padding:0 0 10px}
+.count{padding:9px 0;border-top:1px solid var(--line)}
+input[type=number]{width:6.2rem;flex:none;background:white;border:1px solid #87998c;border-radius:7px;padding:8px;font-size:1.1rem;text-align:right}
+input[aria-invalid=true]{border:2px solid #af3022;background:#fff0e9}
+.results{margin-top:15px;background:#eef1e7;border-radius:10px;padding:14px}
+.row{padding:5px 0;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.row:first-child{border-bottom:1px solid #c9d3c5;padding-bottom:10px;margin-bottom:5px;font-weight:750}
+.error{color:#9c291c;font-weight:650}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.wrap,main{padding:22px 16px}article{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><span>VoiceHue / Listening workshop</span><span>Facilitator only</span></div>
+<h1>Night market announcement</h1>
+<p>What did listeners hear about the gate and the time?</p>
+</div></header>
+<main>
+<div class="key"><strong>Answer key</strong> · Gate 14 · Saturday 6:15 p.m.<br>Keep this card out of sight of listeners.</div>
+<p>Use two different clips with the same voice and volume. Assign different listeners to X and Y. Give each person one listen to their assigned clip, then ask which gate and when.</p>
+<p>Record anonymous counts. Count each listener in exactly one category. A correct time includes the day and time.</p>
+<div class="actions"><small>Whole numbers from 0 to 9999. Blank means zero.</small><div><button id="example" type="button">Example data</button><button id="clear" type="button">Clear</button></div></div>
+<div class="grid" id="groups"></div>
+<footer class="note"><p>Each percentage uses all listeners in that group. Gate and time scores include listeners who got both right. This is a descriptive comparison, not a significance test.</p>
+<p>Playback is optional. No recordings are supplied. Files stay on this device. Nothing is uploaded or saved. Example data uses fictitious counts. Clear removes both files and all counts.</p></footer>
+</main>
+<template id="card">
+<article>
+<div class="top"><h2></h2><span class="badge">Listening group</span></div>
+<label>Local audio <small>(optional)</small><input type="file" accept="audio/*" autocomplete="off"></label>
+<audio controls preload="metadata"></audio>
+<fieldset><legend>Listener counts</legend></fieldset>
+<div class="results" role="status" aria-atomic="true"></div>
+</article>
+</template>
+<script>
+'use strict';
+const labels=['Gate 14 + correct time','Gate 14 only','Correct time only','Neither'];
+const groups=['X','Y'].map(name=>{
+ const card=document.querySelector('#card').content.firstElementChild.cloneNode(true);
+ const get=s=>card.querySelector(s);
+ const title='Clip '+name;
+ get('h2').textContent=title;
+ card.setAttribute('aria-label',title);
+ const file=get('input'),audio=get('audio'),results=get('.results');
+ file.setAttribute('aria-label',title+' local audio (optional)');
+ audio.setAttribute('aria-label',title+' playback');
+ get('legend').textContent='Group '+name+' listener counts';
+ let url='';
+ function release(){
+  audio.pause();audio.removeAttribute('src');audio.load();
+  if(url)URL.revokeObjectURL(url);
+  url='';
+ }
+ file.onchange=()=>{
+  release();
+  if(file.files.length){url=URL.createObjectURL(file.files[0]);audio.src=url}
+ };
+ audio.onplay=()=>groups.forEach(g=>{if(g.audio!==audio)g.audio.pause()});
+ const cells=labels.map(text=>{
+  const label=document.createElement('label'),input=document.createElement('input');
+  label.className='count';label.textContent=text;
+  Object.assign(input,{type:'number',min:'0',max:'9999',step:'1',inputMode:'numeric',autocomplete:'off',placeholder:'0'});
+  input.oninput=score;label.append(input);get('fieldset').append(label);return input;
+ });
+ function score(){
+  results.replaceChildren();
+  let invalid=false;
+  const values=cells.map(input=>{
+   const n=input.value===''?0:input.valueAsNumber;
+   const bad=!input.validity.valid||!Number.isInteger(n)||n<0||n>9999;
+   input.setAttribute('aria-invalid',String(bad));
+   if(bad)invalid=true;
+   return n;
+  });
+  if(invalid){
+   const warning=document.createElement('div');warning.className='error';
+   warning.textContent='Check the highlighted counts. Enter whole numbers from 0 to 9999.';
+   results.append(warning);return;
+  }
+  const [both,gate,time,neither]=values,total=both+gate+time+neither;
+  function row(label,value){
+   const line=document.createElement('div'),strong=document.createElement('strong');
+   line.className='row';strong.textContent=value;line.append(label,strong);results.append(line);
+  }
+  row('Total listeners',total);
+  if(!total){results.append('No observations yet. Percentages unavailable.');return}
+  function rate(label,n){
+   const p=100*n/total;
+   const percent=p>0&&p<0.05?'<0.1':p<100&&p>=99.95?'>99.9':String(+p.toFixed(1));
+   row(label,n+'/'+total+' · '+percent+'%');
+  }
+  rate('Both correct',both);rate('Gate correct',both+gate);rate('Time correct',both+time);
+ }
+ function fill(values){cells.forEach((c,i)=>c.value=values[i]??'');score()}
+ document.querySelector('#groups').append(card);score();
+ return {audio,fill,clear(){release();file.value='';fill([])}};
+});
+document.querySelector('#example').onclick=()=>{groups[0].fill([2,1,0,1]);groups[1].fill([3,0,1,0])};
+document.querySelector('#clear').onclick=()=>groups.forEach(g=>g.clear());
+</script>
+</body>
+</html>
