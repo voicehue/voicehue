@@ -125,7 +125,7 @@ fs.writeFileSync("hello.mp3", Buffer.from(await audio.arrayBuffer()));
 
 ## 5. Remote MCP Server (`https://voicehue.com/mcp`)
 
-Stateless Streamable HTTP MCP server exposing 8 tools: `list_voices`, `text_to_speech`, `create_dialogue`, `create_speech_job`, `get_speech_job`, `get_usage`, `estimate`, `voice_studio`.
+Stateless Streamable HTTP MCP server exposing 12 tools: `list_voices`, `text_to_speech`, `speech_to_text`, `translate_speech`, `translate_subtitles`, `dub_audio`, `create_dialogue`, `create_speech_job`, `get_speech_job`, `get_usage`, `estimate`, `voice_studio`.
 
 - **Claude Code**:
   ```bash
@@ -147,3 +147,48 @@ Stateless Streamable HTTP MCP server exposing 8 tools: `list_voices`, `text_to_s
   ```bash
   ffmpeg -i demo.mp4 -i output/voiceover.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -shortest demo-narrated.mp4
   ```
+
+---
+
+## 7. Speech to Text API (`POST /v1/audio/transcriptions`)
+
+OpenAI-compatible `multipart/form-data` endpoint (up to 20 MB on the free tier per request across MP3, WAV, M4A, MP4, WebM, OGG, FLAC, and AAC; 55+ languages):
+
+- **Models**: `voicehue-stt-1` (fast standard, `whisper-1` alias; includes **3 free API minutes/day**), `voicehue-stt-pro` (99 languages, multi-speaker diarization, and audio events).
+- **Formats**: `json`, `verbose_json`, `text`, `srt`, `vtt`.
+- **Response headers**: `X-VoiceHue-Job-Id`, `X-VoiceHue-Duration-Seconds`, `X-VoiceHue-Credits-Used`.
+- **Billing**: Free accounts include 3 free standard API minutes/day; overflow and Pro calls bill actual processed seconds from the shared VoiceHue account balance (150 allowance chars/min Standard, 300/min Pro).
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://voicehue.com/v1", api_key=os.environ["VOICEHUE_API_KEY"])
+with open("meeting.mp3", "rb") as f:
+    srt = client.audio.transcriptions.create(
+        model="voicehue-stt-1",
+        file=f,
+        response_format="srt",
+    )
+print(srt)
+```
+
+---
+
+## 8. Multilingual Audio/Video Translation & Dubbing APIs
+
+- **`POST /v1/audio/translations`**: OpenAI-compatible `multipart/form-data` endpoint extended to ANY `target_language` (default `en`; supports `ja`, `ko`, `zh-CN`, `es`, `fr`, `de`, `pt`, and 45+ languages). Supports `response_format` (`json`, `verbose_json`, `text`, `srt`, `vtt`), `diarize`, `group_segments`, and `prompt` glossary hints.
+- **`POST /v1/audio/translate-text`**: JSON endpoint (`{target_language, format: "srt"|"vtt"|"segments"|"text", text|segments, glossary?}`) for translating existing subtitles or transcripts with duration-aware dubbing phrasing and zero STT quota usage.
+- **`POST /v1/audio/dub`**: Timestamp-aligned dubbing endpoint supporting:
+  1. `multipart/form-data`: `file` + `target_language` + optional `voice`, `speaker_voices`, `diarize`, `keep_background=true`, `background_volume` (`0..0.6`), `response_format` (`mp3` | `wav` | `json`).
+  2. `application/json`: pre-translated `srt` or timed `segments` + `voice` (or `target_language`) + optional `total_duration`, returning a timestamp-aligned dubbed MP3/WAV track (or JSON with `audio_base64`, `srt`, `vtt`, `bilingual_srt`, and per-segment placement timing).
+
+```bash
+# One-shot Chinese audio -> timestamp-synced Japanese dub + SRT
+curl -X POST https://voicehue.com/v1/audio/dub \
+  -H "Authorization: Bearer $VOICEHUE_API_KEY" \
+  -F "file=@demo-zh.mp3" \
+  -F "target_language=ja" \
+  -F "keep_background=true" \
+  --output demo-ja.mp3
+```

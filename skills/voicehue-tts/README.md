@@ -1,9 +1,10 @@
 # VoiceHue Text to Speech Skill (`voicehue-tts`)
 
 Give your AI agent natural text-to-speech, Markdown-to-audio narration,
-two-host podcast dialogue generation, pronunciation control, long-article
-conversion (up to 20,000 characters), and VoiceHue API integration across
-**600+ voices in 40+ languages**.
+two-host podcast dialogue generation, speech-to-text audio/video transcription
+(TXT, SRT, VTT with optional speaker separation), pronunciation control,
+long-article conversion (up to 20,000 characters), and VoiceHue API integration
+in **40+ languages**. Browse the [live voice catalogue](https://voicehue.com/voices).
 
 Works with **Claude Code**, **Codex**, **Cursor**, **Antigravity**, **Gemini CLI**,
 and any agent supporting the open `SKILL.md` specification.
@@ -14,10 +15,13 @@ and any agent supporting the open `SKILL.md` specification.
    packages to install).
 2. **A free VoiceHue API key**:
    - Sign in at [voicehue.com/dashboard/keys](https://voicehue.com/dashboard/keys)
-     and create an API key (free plan: 10,000 characters/month, 2,000/day,
-     10 requests/minute across standard voices, plus daily free trial on premium
-     voices; see [voicehue.com/developers](https://voicehue.com/developers) for
-     full plan details).
+     and create an API key. The free standard allowance is 10,000 characters/month
+     and 2,000/day shared across up to 2 keys per account. Each key allows
+     10 requests/minute. Eligible accounts share a daily premium trial across
+     the web and API. Check `usage` for the remaining balance. Without available
+     credits, each request must fit the remaining trial balance and the
+     200-character request limit.
+     See [voicehue.com/developers](https://voicehue.com/developers) for full plan details.
    - Export `VOICEHUE_API_KEY` in your shell/agent environment, **or** place
      `VOICEHUE_API_KEY=<your-voicehue-api-key>` inside your project's `.env.local`
      or `.env` (the CLI reads only `VOICEHUE_API_KEY` from the current directory):
@@ -29,6 +33,11 @@ and any agent supporting the open `SKILL.md` specification.
 > Listing voices (`voices`) and running connectivity checks (`check`) work even before setting a key.
 
 ## Quick Verification
+
+The examples assume a global Codex install at `~/.agents/skills/voicehue-tts`.
+For a project-level Codex install, run `node ./.agents/skills/voicehue-tts/scripts/voicehue.mjs check`
+from the project root and use the same script path in subsequent examples.
+For other agents, use the install path reported by your agent.
 
 Run these from your own project folder (do not `cd` into the skill directory):
 
@@ -52,7 +61,7 @@ node ~/.agents/skills/voicehue-tts/scripts/voicehue.mjs speak \
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Agent instructions, recurring workflows, live-sync rules, quota guardrails, error handling, and output format |
-| `scripts/voicehue.mjs` | Zero-dependency Node.js CLI (`check`, `voices`, `usage`, `speak`, `dialogue`, `job`, `studio`) with Markdown cleaning, plain-text podcast script parsing, auto long-text routing, MP3/WAV duration reporting, and safe 429/5xx retries |
+| `scripts/voicehue.mjs` | Zero-dependency Node.js CLI (`check`, `voices`, `usage`, `speak`, `transcribe`, `translate`, `dub`, `dialogue`, `job`, `studio`) with Markdown cleaning, plain-text podcast script parsing, audio/video transcription, auto long-text routing, MP3/WAV duration reporting, and safe 429/5xx retries |
 | `references/voices.md` | Live catalog guide, standard voice snapshot, regional language matching, and quota summary |
 | `references/api-and-workflows.md` | Complete REST API & OpenAI SDK examples, pronunciation lists, webhook verification, MCP configs, batching, and optional `ffmpeg` video muxing |
 | `references/voice-studio.md` | Safe workflow for private voice design and cloning (`/v1/voice-studio`) |

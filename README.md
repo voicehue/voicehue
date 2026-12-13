@@ -23,8 +23,8 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 
 ## On the website
 
-- Up to 2,000 characters per conversion without an account, 10,000 when signed in.
-- 600+ voices in 40+ languages; browse and preview them in the [voice library](https://voicehue.com/voices).
+- For standard cloud voices, guests can convert up to 1,000 characters at a time and 2,000 a day. A signed-in free account can convert up to 3,000 at a time and 6,000 a day. Shared limits can also apply.
+- Browse the [voice library](https://voicehue.com/voices) to check the available languages and whether a voice is Standard or Premium. Eligible accounts share their daily Premium trial across the website and API.
 - Some voices are generated on your device, so that text never leaves the browser.
 - Adjustable speed, a pronunciation list for names and acronyms, MP3 download.
 - [AI dialogue generator](https://voicehue.com/ai-dialogue-generator): give each line its own voice and get one audio file.
@@ -41,7 +41,7 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 | MCP server | `https://voicehue.com/mcp` (Streamable HTTP) |
 | Machine-readable docs | [openapi.json](https://voicehue.com/openapi.json), [llms.txt](https://voicehue.com/llms.txt), [llms-full.txt](https://voicehue.com/llms-full.txt) |
 
-Create a free API key in your [account dashboard](https://voicehue.com/dashboard). The free plan includes 10,000 characters a month (2,000 a day, 10 requests a minute), shared by the account's keys. Current plans and limits are on [voicehue.com/developers](https://voicehue.com/developers).
+After verifying your account, create a free API key in your [account dashboard](https://voicehue.com/dashboard). The standard API allowance is separate from the standard website allowance. Up to two free keys share 2,000 characters a day and 10,000 a month. Each key allows 10 requests per minute. Check the [developer documentation](https://voicehue.com/developers) for current limits.
 
 ### Quickstart
 
@@ -59,7 +59,11 @@ More in [`examples/`](examples): [Python](examples/python/speech.py), [Node.js](
 
 ## Agent Skill (voicehue-tts)
 
-The [voicehue-tts skill](skills/voicehue-tts/) gives AI coding agents a complete voice production workflow: 600+ voices, MP3/WAV output, podcast dialogues, and long-text jobs. Learn more in the [agent skill guide](https://voicehue.com/developers#agent-skill).
+Use the [VoiceHue skill](skills/voicehue-tts/) to turn a script into MP3 or WAV, transcribe a recording, translate subtitles or dub audio. You can [inspect the files](skills/voicehue-tts/SKILL.md) or follow the [setup guide](https://voicehue.com/developers#agent-skill).
+
+```bash
+npx skills add voicehue/voicehue --skill voicehue-tts
+```
 
 ## Links
 

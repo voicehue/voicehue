@@ -8,7 +8,7 @@ GET https://voicehue.com/v1/voices
 ```
 
 - **Authentication**: None required.
-- **Scale**: 600+ voices across 40+ languages (17 `standard` voices + 590+ `premium` voices).
+- **Live catalogue**: Check `GET /v1/voices` for current TTS voices and languages. Use `GET /v1/voices?tier=standard` for free standard voice selection.
 - **Audio previews**: Browse and audition voices at `https://voicehue.com/voices`.
 
 ### Response Shape
@@ -56,27 +56,27 @@ GET https://voicehue.com/v1/voices
 
 ## Standard Free Voices (Illustrative Snapshot — Always Query Live API)
 
-These 17 standard voices work on the free API plan (shared account quota: 10,000 characters/month, 2,000 characters/day, 10 requests/minute):
+Check the live catalogue for `standard` voices in languages such as English, Chinese, Spanish, Japanese, French, German, Italian and Dutch. The free API plan has shared limits (10,000 characters/month and 2,000 characters/day shared across up to 2 keys per account, 10 requests/minute per key). Below is a starter sample — query `GET /v1/voices?tier=standard` for the full live list:
 
 | Voice ID | Name | Language | Gender | Best for |
 |---|---|---|---|---|
-| `vh-mia` | Mia | `en` | female | General narration, demos, courses (no per-voice cap) |
-| `vh-clara` | Clara | `en` | female | Clear explainers, tutorials (no per-voice cap) |
-| `vh-ethan` | Ethan | `en` | male | Podcasts, long articles, narration (no per-voice cap) |
-| `vh-leo` | Leo | `en` | male | Product videos, presentations (no per-voice cap) |
-| `vh-en-thalia` | Thalia | `en-US` | female | Short voiceovers & promos (2,000/day per-voice cap) |
-| `vh-en-aurora` | Aurora | `en-US` | female | Short narration & clips (2,000/day per-voice cap) |
-| `vh-en-apollo` | Apollo | `en-US` | male | Short announcements & clips (2,000/day per-voice cap) |
-| `vh-en-orion` | Orion | `en-US` | male | Short commentary & clips (2,000/day per-voice cap) |
-| `vh-qinghe` | 清禾 | `zh` | female | Chinese narration, courses, long articles (no per-voice cap) |
-| `vh-zhixia` | 映夏 | `zh` | female | Chinese videos, storytelling (no per-voice cap) |
-| `vh-warm-design` | 暖声 | `zh` | female | Warm conversational Chinese voiceovers (no per-voice cap) |
-| `vh-baichuan` | 柏川 | `zh` | male | Chinese podcasts, explainers, long texts (no per-voice cap) |
-| `vh-yangye` | 阳野 | `zh` | male | Energetic Chinese demos & commentary (no per-voice cap) |
-| `vh-es-estrella` | Estrella | `es-MX` | female | Spanish (Mexico) short voiceovers (2,000/day per-voice cap) |
-| `vh-es-celeste` | Celeste | `es-CO` | female | Spanish (Colombia) short voiceovers (2,000/day per-voice cap) |
-| `vh-es-alvaro` | Alvaro | `es-ES` | male | Spanish (Spain) short voiceovers (2,000/day per-voice cap) |
-| `vh-es-javier` | Javier | `es-MX` | male | Spanish (Mexico) short voiceovers (2,000/day per-voice cap) |
+| `vh-mia` | Mia | `en` | female | General narration, demos, courses |
+| `vh-clara` | Clara | `en` | female | Clear explainers, tutorials |
+| `vh-ethan` | Ethan | `en` | male | Podcasts, long articles, narration |
+| `vh-leo` | Leo | `en` | male | Product videos, presentations |
+| `vh-en-thalia` | Thalia | `en-US` | female | Natural US English voiceovers & promos |
+| `vh-en-aurora` | Aurora | `en-US` | female | Clear US English narration & clips |
+| `vh-en-apollo` | Apollo | `en-US` | male | Announcements & explainers |
+| `vh-en-orion` | Orion | `en-US` | male | Commentary & narration |
+| `vh-qinghe` | 清禾 | `zh` | female | Chinese narration, courses, long articles |
+| `vh-zhixia` | 映夏 | `zh` | female | Chinese videos, storytelling |
+| `vh-warm-design` | 暖声 | `zh` | female | Warm conversational Chinese voiceovers |
+| `vh-baichuan` | 柏川 | `zh` | male | Chinese podcasts, explainers, long texts |
+| `vh-yangye` | 阳野 | `zh` | male | Energetic Chinese demos & commentary |
+| `vh-es-estrella` | Estrella | `es-MX` | female | Spanish (Mexico) voiceovers |
+| `vh-es-celeste` | Celeste | `es-CO` | female | Spanish (Colombia) voiceovers |
+| `vh-es-alvaro` | Alvaro | `es-ES` | male | Spanish (Spain) voiceovers |
+| `vh-es-javier` | Javier | `es-MX` | male | Spanish (Mexico) voiceovers |
 
 ## Language Matching Tip
 
@@ -86,8 +86,8 @@ When searching with regional codes like `en-US` or `zh-CN`:
 
 ## Free vs. Premium Quota Summary
 
-- **Standard voices (`tier: "standard"`)**: Draw from the API key's plan allowance.
-  - Free API plan: **10,000 characters/month**, **2,000 characters/day**, **10 requests/minute**, up to 2 keys per account (quota shared across keys). Resets daily at 00:00 UTC and monthly on the 1st.
-- **Premium voices (`tier: "premium"`)**: 590+ voices across 40+ languages (including Japanese, Korean, French, German, Portuguese, Italian, Arabic, Hindi, etc.).
-  - Draw from the account's daily free premium trial (**500 characters/day**, up to **200 characters per request** without credits) and then account premium character balance (`char_rate` per character, at most 1).
+- **Standard voices (`tier: "standard"`)**: Check `GET /v1/voices?tier=standard` for current voices and languages. Standard voices draw from the API key's plan allowance.
+  - Free API plan: **10,000 characters/month** and **2,000 characters/day** shared across up to 2 keys per account. Each key has a rate limit of **10 requests/minute**. Resets daily at 00:00 UTC and monthly on the 1st.
+- **Premium voices (`tier: "premium"`)**: Check the live catalogue for premium voices in languages such as English, Chinese, Spanish, Japanese, Korean, French, German, Portuguese, Italian and Arabic, as well as Hindi.
+  - Eligible accounts share a daily premium trial across the web and API. Check `usage` for the remaining trial balance. Without available credits, each request must fit the remaining trial balance and the **200-character request limit**. After the trial, premium voices draw from the account's premium character balance (`char_rate` per character, at most 1).
 - **Higher limits & paid options**: Do not hardcode prices; direct users to `https://voicehue.com/developers` and `https://voicehue.com/pricing`.
