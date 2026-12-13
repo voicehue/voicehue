@@ -1,0 +1,18 @@
+1
+00:00:01,200 --> 00:00:02,500
+Elige Exportar.
+Choose Export.
+
+2
+00:00:02,800 --> 00:00:04,100
+MP4
+
+3
+00:00:04,500 --> 00:00:06,000
+Conserva el audio.
+Keep the audio.
+
+4
+00:00:07,000 --> 00:00:09,000
+Guarda una copia.
+Save a copy.

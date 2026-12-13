@@ -38,10 +38,11 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 | Speech endpoint | `POST https://voicehue.com/v1/audio/speech` (OpenAI-compatible) |
 | Voice list | `GET https://voicehue.com/v1/voices` (no key needed) |
 | Dialogue | `POST https://voicehue.com/v1/audio/dialogue` |
+| Transcription | `POST https://voicehue.com/v1/audio/transcriptions` (multipart audio) |
 | MCP server | `https://voicehue.com/mcp` (Streamable HTTP) |
 | Machine-readable docs | [openapi.json](https://voicehue.com/openapi.json), [llms.txt](https://voicehue.com/llms.txt), [llms-full.txt](https://voicehue.com/llms-full.txt) |
 
-After verifying your account, create a free API key in your [account dashboard](https://voicehue.com/dashboard). The standard API allowance is separate from the standard website allowance. Up to two free keys share 2,000 characters a day and 10,000 a month. Each key allows 10 requests per minute. Check the [developer documentation](https://voicehue.com/developers) for current limits.
+After verifying your account, create a free API key in your [account dashboard](https://voicehue.com/dashboard/keys). The standard API allowance is separate from the standard website allowance. Up to two free keys share 2,000 characters a day and 10,000 a month. Each key allows 10 requests per minute. Check the [developer documentation](https://voicehue.com/developers) for current limits.
 
 ### Quickstart
 
@@ -56,6 +57,10 @@ curl https://voicehue.com/v1/audio/speech \
 ```
 
 More in [`examples/`](examples): [Python](examples/python/speech.py), [Node.js](examples/node/speech.mjs), [curl](examples/curl/speech.sh) and [MCP client config](examples/mcp/README.md).
+
+With Node 20 or newer, run `node examples/mcp/discover.mjs` without an API key to check the public tool catalogue.
+
+[Compare SRT and WebVTT timing](examples/subtitle-timing/) offline with Python. The Spanish walkthrough explains [por qué falta una línea en un SRT bilingüe](examples/subtitle-timing/bilingual/).
 
 ## Agent Skill (voicehue-tts)
 

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voicehue/voicehue",
+  "description": "Generate speech, transcribe audio, translate subtitles, dub clips and check usage over MCP.",
+  "title": "VoiceHue speech, transcription and dubbing",
+  "version": "1.1.0",
+  "websiteUrl": "https://voicehue.com/developers",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://voicehue.com/mcp",
+      "headers": [
+        {
+          "description": "Bearer <VoiceHue API key>. Create a key at https://voicehue.com/dashboard/keys",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization"
+        }
+      ]
+    }
+  ]
+}
