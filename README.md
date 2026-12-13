@@ -25,7 +25,7 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 
 - For standard cloud voices, guests can convert up to 1,000 characters at a time and 2,000 a day. A signed-in free account can convert up to 3,000 at a time and 6,000 a day. Shared limits can also apply.
 - Browse the [voice library](https://voicehue.com/voices) to check the available languages and whether a voice is Standard or Premium. Eligible accounts share their daily Premium trial across the website and API.
-- Some voices are generated on your device, so that text never leaves the browser.
+- The document reader opens the original file in your browser. Cloud synthesis sends passages of text, sometimes ahead of playback. Audio may be cached. Audio and excerpts can appear in your history, including cloud history on eligible accounts.
 - Adjustable speed, a pronunciation list for names and acronyms, MP3 download.
 - [AI dialogue generator](https://voicehue.com/ai-dialogue-generator): give each line its own voice and get one audio file.
 - Share links for generated audio.
@@ -60,11 +60,17 @@ More in [`examples/`](examples): [Python](examples/python/speech.py), [Node.js](
 
 The [VoiceHue Python Gist](https://gist.github.com/voicehue/59704e6142dcddd1feec770a3acb4a84) filters public voices by exact locale tag and identifies generic language fallbacks without an API key or speech generation.
 
+[Run the Postman collection](examples/postman/) to try five regional voice catalogue queries without an API key or speech synthesis. The example shows how to interpret an empty result.
+
 With Node 20 or newer, run `node examples/mcp/discover.mjs` without an API key to check the public tool catalogue.
 
 For server metadata, see the [official MCP Registry entry for VoiceHue 1.1.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.voicehue%2Fvoicehue/versions/1.1.0), published December 13, 2026.
 
 [Compare SRT and WebVTT timing](examples/subtitle-timing/) offline with Python. The Spanish walkthrough explains [por qué falta una línea en un SRT bilingüe](examples/subtitle-timing/bilingual/).
+
+[Measure the pause between speakers](examples/dialogue-pauses/) with a Python script that checks five tone-only WAV files without an API key. [Listen to the examples](https://voicehue.com/guides/pause-between-dialogue-speakers) to hear how changing **Pause after** from the 400 ms default to 1.5 s lengthens the gap between speakers.
+
+Run a [JavaScript check for Turkish station names](examples/turkish-names/) before recording an announcement. Test six timetable labels offline, including İZMİR and IĞDIR.
 
 ## Agent Skill (voicehue-tts)
 
