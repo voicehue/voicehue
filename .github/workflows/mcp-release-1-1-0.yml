@@ -27,7 +27,10 @@ jobs:
           echo '0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  publisher.tar.gz' | sha256sum --check
           curl --proto '=https' -fsSL --max-time 30 "$url.sigstore.json" -o publisher.sigstore.json
           echo '4fd178f1ec6f70464ef9766a88392df0a1b0f103e2b3c5602aa79bb92780e964  publisher.sigstore.json' | sha256sum --check
-          cosign verify-blob --bundle publisher.sigstore.json --certificate-identity 'https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/v1.8.26' --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' publisher.tar.gz
+          curl --proto '=https' -fsSL --max-time 60 https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-amd64 -o cosign
+          echo '318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6  cosign' | sha256sum --check
+          chmod 700 cosign
+          ./cosign verify-blob --bundle publisher.sigstore.json --certificate-identity 'https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/v1.8.26' --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' publisher.tar.gz
           tar xzf publisher.tar.gz mcp-publisher
           ./mcp-publisher validate server.json
       - name: Publish the verified metadata with a short-lived GitHub identity
