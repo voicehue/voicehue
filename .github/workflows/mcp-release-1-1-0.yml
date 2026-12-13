@@ -1,0 +1,38 @@
+name: Publish VoiceHue MCP listing 1.1.0
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'voicehue/voicehue' && github.actor == 'voicehue' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check the current public listing and the reviewed manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' -fsS --max-time 30 'https://registry.modelcontextprotocol.io/v0.1/servers/io.github.voicehue%2Fvoicehue/versions/latest' |
+            jq -e '.server.name=="io.github.voicehue/voicehue" and .server.version=="1.0.0"'
+          curl --proto '=https' -fsS --max-time 30 'https://raw.githubusercontent.com/voicehue/voicehue/7c18bcfc3118cf6abcc4516c2e809b457ced15d0/examples/mcp/server.json' -o server.json
+          echo '02b472d16cd9db48381bd8d2613c8ac9003c86fbc0d42051f5fc404e6f358f5d  server.json' | sha256sum --check
+          jq -e '.name=="io.github.voicehue/voicehue" and .version=="1.1.0" and .remotes[0].url=="https://voicehue.com/mcp"' server.json
+      - name: Verify the official MCP Registry publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          url=https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz
+          curl --proto '=https' -fsSL --max-time 60 "$url" -o publisher.tar.gz
+          echo '0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  publisher.tar.gz' | sha256sum --check
+          curl --proto '=https' -fsSL --max-time 30 "$url.sigstore.json" -o publisher.sigstore.json
+          echo '4fd178f1ec6f70464ef9766a88392df0a1b0f103e2b3c5602aa79bb92780e964  publisher.sigstore.json' | sha256sum --check
+          cosign verify-blob --bundle publisher.sigstore.json --certificate-identity 'https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/v1.8.26' --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' publisher.tar.gz
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+      - name: Publish the verified metadata with a short-lived GitHub identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc >/dev/null
+          ./mcp-publisher publish server.json
