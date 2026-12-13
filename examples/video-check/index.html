@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Will this clip fit? · VoiceHue</title>
+<style>
+:root{color-scheme:light dark;--desk:#f5f3ec;--paper:#fffef9;--ink:#202e2c;--muted:#52635f;--rule:#d9dfd7;--line:#a8b5ad;--teal:#11685e;--mint:#e6f3ed;--orange:#a34819;--peach:#fff0e2;--bad:#a5322c;--rose:#fcece9;--track:#e4e8e1;--shadow:0 12px 32px #263a3010,0 2px 4px #263a3006}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+:lang(ja){line-break:strict}
+main,header,footer{width:min(69rem,calc(100% - 4rem));margin-inline:auto}
+header,.brand,.languages,.privacy,.section-head,.row-head,.reading,.unit-field,.file-button,.example,.example-group{display:flex;align-items:center}
+header{justify-content:space-between;gap:1rem;padding:1.6rem 0;border-bottom:1px solid var(--rule)}
+.brand{gap:.42rem;font-size:1.04rem;font-weight:760;letter-spacing:-.035em}
+svg{display:block;flex:none;color:var(--teal)}
+button,select,input{font:inherit;color:inherit;min-width:0}
+button,select,.file-button{cursor:pointer}
+button{background:transparent;border:0}
+button,select,.file-button,input{border-radius:.55rem}
+button:focus-visible,select:focus-visible,input:focus-visible,.file-button:focus-within{outline:3px solid var(--teal);outline-offset:4px}
+.languages{gap:.18rem;border:1px solid var(--line);padding:.18rem;border-radius:.7rem}
+.languages button{min-height:2.35rem;padding:.4rem .85rem;font-size:.85rem;font-weight:650}
+.languages [aria-pressed=true]{background:var(--teal);color:var(--paper)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1.5rem;padding:3.25rem 0 2.2rem}
+h1,h2,h3,p{margin:0}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.65rem,5.8vw,4.75rem);font-weight:500;line-height:1.08;letter-spacing:-.055em;text-wrap:balance}
+:lang(ja) h1{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(2rem,4.5vw,3.65rem);letter-spacing:-.045em;line-height:1.3}
+.intro{margin-top:.85rem;max-width:42rem;color:var(--muted);font-size:1.075rem}
+.privacy{align-self:center;gap:.6rem;padding:.76rem 1rem;background:var(--mint);border:1px solid var(--teal);border-radius:.75rem;color:var(--teal);font-size:.93rem;font-weight:700}
+.sheet{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--rule);border-radius:1.1rem;box-shadow:var(--shadow)}
+.panel{min-width:0;padding:clamp(1.25rem,3vw,2.15rem)}
+.results{border-left:1px solid var(--rule)}
+.section-head{justify-content:space-between;gap:.65rem;min-height:2.75rem;margin-bottom:1.35rem}
+h2{display:flex;align-items:baseline;gap:.65rem;font-size:1.32rem;letter-spacing:-.025em;line-height:1.3}
+.index,.eyebrow{font-size:.73rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.index{font-variant-numeric:tabular-nums;border-bottom:2px solid var(--teal);padding-bottom:.13rem}
+.reset{color:var(--teal);font-size:.9rem;font-weight:650;min-height:2.75rem;padding:.4rem .55rem;text-decoration:underline;text-underline-offset:.22em}
+.label,label:not(.file-button){display:block;font-size:.95rem;font-weight:670}
+select{width:100%;min-height:3rem;background:var(--paper);border:1px solid var(--line);padding:.55rem .8rem;margin-top:.4rem;font-weight:600}
+.hint,.file-status,.error{font-size:.855rem;line-height:1.55;color:var(--muted);margin-top:.38rem}
+.file-box{margin:1.15rem 0 1.35rem;padding:1rem;border:1px dashed var(--line);border-radius:.75rem;background:var(--desk)}
+.file-button{position:relative;justify-content:center;gap:.5rem;width:fit-content;max-width:100%;min-height:2.75rem;padding:.55rem .9rem;background:var(--paper);border:1px solid var(--teal);color:var(--teal);font-size:.925rem;font-weight:680}
+#file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.file-status:not(:empty){font-weight:600;color:var(--teal)}
+.file-status[data-error=true]{color:var(--bad)}
+.field+.field{margin-top:1rem}
+.unit-field{gap:.6rem;margin-top:.4rem;border:1px solid var(--line);background:var(--paper);border-radius:.6rem;padding-right:.85rem}
+.unit-field:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.unit-field:has([aria-invalid=true]){border-color:var(--bad)}
+.unit-field input{width:100%;height:3rem;padding:.6rem .8rem;background:transparent;border:0;outline:none;font-size:1.125rem;font-variant-numeric:tabular-nums}
+.unit-field span{color:var(--muted);font-size:.9rem;font-weight:620;white-space:nowrap}
+.error{color:var(--bad);font-weight:600}
+[hidden]{display:none!important}
+.plan-tag{font-size:.85rem;font-weight:650;color:var(--teal);text-align:end}
+.check{border-top:1px solid var(--rule);padding:1.3rem 0 1.45rem;min-width:0}
+.row-head,.reading{justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+h3{font-size:1rem;font-weight:675}
+.badge{display:inline-block;padding:.26rem .64rem;font-size:.8rem;line-height:1.4;font-weight:700;border-radius:2rem;background:var(--desk);color:var(--muted)}
+[data-state=within]{--accent:var(--teal);--wash:var(--mint)}
+[data-state=over]{--accent:var(--orange);--wash:var(--peach)}
+[data-state=invalid]{--accent:var(--bad);--wash:var(--rose)}
+[data-state=pending]{--accent:var(--muted);--wash:var(--desk)}
+.check .badge{color:var(--accent);background:var(--wash)}
+.reading{align-items:baseline;margin:.7rem 0 .6rem;font-variant-numeric:tabular-nums}
+.measure{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.25;letter-spacing:-.035em;font-weight:650;overflow-wrap:anywhere;min-width:0}
+.cap{color:var(--muted);font-size:.9rem;font-weight:550;overflow-wrap:anywhere}
+.track{height:.6rem;border-radius:1rem;overflow:hidden;background:var(--track)}
+meter{display:block;width:100%;height:100%;border:0;appearance:none;-webkit-appearance:none;background:var(--track);color:var(--accent);accent-color:var(--accent)}
+meter::-webkit-meter-bar{height:100%;background:var(--track);border:0;border-radius:1rem;box-shadow:none}
+meter::-webkit-meter-optimum-value{background:var(--accent);border-radius:1rem}
+meter::-moz-meter-bar{background:var(--accent);border-radius:1rem}
+#summary{background:var(--wash);border-left:.25rem solid var(--accent);border-radius:.2rem .75rem .75rem .2rem;padding:1.1rem 1.2rem;margin-top:.35rem;overflow-wrap:anywhere}
+#summary h3{color:var(--accent);font-size:1.13rem;line-height:1.4;margin-bottom:.4rem}
+#summary p{font-size:.935rem}
+.examples{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2fr);gap:1.5rem;align-items:center;margin:1.75rem 0;padding:.35rem .15rem}
+.examples h2{font-size:1.08rem}
+.example-group{gap:.75rem;align-items:stretch}
+.example{flex:1;min-width:0;gap:.8rem;justify-content:space-between;text-align:left;padding:.92rem 1rem;background:var(--paper);border:1px solid var(--rule);border-radius:.8rem}
+.example strong,.example small{display:block}
+.example strong{font-size:.95rem;font-weight:680}
+.example small{font-size:.85rem;color:var(--muted);margin-top:.2rem;font-variant-numeric:tabular-nums}
+.example svg{color:var(--orange)}
+footer{display:grid;grid-template-columns:1fr 1.5fr;gap:2rem;border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.86rem}
+footer strong{color:var(--ink)}
+footer p+p{margin-top:.45rem}
+@media(hover:hover){.example:hover,.file-button:hover,select:hover{border-color:var(--teal)}.reset:hover,.languages button[aria-pressed=false]:hover{background:var(--mint);color:var(--teal)}}
+@media(max-width:52rem){main,header,footer{width:min(39rem,calc(100% - 2.5rem))}.hero,.sheet,.examples,footer{grid-template-columns:minmax(0,1fr)}.hero{gap:1.2rem;padding:2.3rem 0 1.65rem}.privacy{justify-self:start}.results{border-left:0;border-top:1px solid var(--rule)}.examples,footer{gap:1rem}.panel{padding:1.5rem}.section-head{margin-bottom:1rem}}
+@media(max-width:32rem){main,header,footer{width:calc(100% - 2rem)}header{padding:1rem 0;gap:.4rem;flex-wrap:wrap}.brand{font-size:.95rem;gap:.25rem}.brand svg{width:1.6rem}.languages button{font-size:.8rem;padding:.4rem .55rem;min-height:2.5rem}.panel{padding:1.1rem}.hero{padding-top:1.9rem}.intro{font-size:1rem}.privacy{font-size:.87rem;padding:.65rem .75rem}.example-group{flex-direction:column}.example{width:100%}.section-head{flex-wrap:wrap}h2{font-size:1.18rem}.file-box{padding:.85rem}.check{padding:1.1rem 0}.reading{gap:.4rem}.measure{font-size:1.55rem}#summary{padding:1rem}.plan-tag{font-size:.8rem}}
+@media(prefers-color-scheme:dark){:root{--desk:#141e1d;--paper:#1d2a28;--ink:#f1f3eb;--muted:#b6c7c1;--rule:#364946;--line:#667c76;--teal:#82d9c7;--mint:#203d36;--orange:#ffb47e;--peach:#442e21;--bad:#ffa79f;--rose:#462b2b;--track:#3b4d49;--shadow:0 12px 32px #0002}}
+@media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink);--rule:var(--ink)}.badge{border:1px solid currentColor}}
+@media(forced-colors:active){.languages [aria-pressed=true]{border:2px solid Highlight}.track,.badge,.privacy,.example,.file-button,.unit-field{border:1px solid CanvasText}meter{appearance:auto}.file-button:focus-within,.unit-field:focus-within{outline:3px solid Highlight}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="31" height="28" viewBox="0 0 31 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 12v4M9 7v14M15 3v22M21 9v10"/><path d="M27 12v4" stroke="var(--orange)"/></svg>VoiceHue</div>
+<div class="languages" role="group" aria-label="Language / 言語"><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="ja" lang="ja" aria-pressed="false">日本語</button></div>
+</header>
+<main>
+<div class="hero">
+<div><h1 data-ja="この動画、上限内に収まる？">Will this clip fit?</h1><p class="intro" data-ja="動画の文字起こしを始める前に、3つの上限を確認しましょう。わかる数値だけ入力すると、結果がすぐに表示されます。">Check three limits before transcribing a video. Enter what you know and see the results as you type.</p></div>
+<div class="privacy"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 10l3 3 5-5"/></svg><span data-ja="端末内で処理。アップロードなし。">Runs locally. No upload.</span></div>
+</div>
+<div class="sheet">
+<section class="panel" aria-labelledby="worksheet-title">
+<div class="section-head"><h2 id="worksheet-title"><span class="index" aria-hidden="true">01</span><span data-ja="動画の情報">Your worksheet</span></h2><button class="reset" type="button" id="reset" data-ja="リセット">Reset</button></div>
+<label for="tier" data-ja="比較する利用区分">Limits to compare</label>
+<select id="tier" aria-describedby="tier-hint"><option value="guest" data-ja="ゲスト">Guest</option><option value="free" data-ja="認証済み無料ユーザー">Verified free</option></select>
+<p class="hint" id="tier-hint" data-ja="どちらの区分も試せます。アカウントの確認は行いません。">Explore either tier. This worksheet doesn't check your account.</p>
+<div class="file-box">
+<label class="file-button" for="file"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="13" height="14" rx="2"/><path d="M15.5 10l6-3v10l-6-3z"/></svg><span data-ja="動画を選択（任意）">Choose video (optional)</span><input id="file" type="file" accept="video/*" aria-describedby="file-hint file-status"></label>
+<p class="hint" id="file-hint" data-ja="ファイルサイズと再生時間の情報だけを端末内で読み取ります。手入力でも確認できます。">Read file size and duration metadata on this device, or skip this step and type below.</p>
+<p class="file-status" id="file-status" role="status" aria-live="polite"></p>
+</div>
+<div class="field"><label for="size" data-ja="元の動画サイズ">Source video size</label><div class="unit-field"><input id="size" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="size-unit size-error decimal-hint"><span id="size-unit">MiB</span></div><p class="error" id="size-error" hidden data-ja="0より大きい半角の数値を入力してください。小数点にはピリオドを使います。">Enter a positive number using a decimal point if needed.</p></div>
+<div class="field"><label for="seconds" data-ja="動画の長さ">Clip duration</label><div class="unit-field"><input id="seconds" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="seconds-unit seconds-error decimal-hint"><span id="seconds-unit" data-ja="秒">seconds</span></div><p class="error" id="seconds-error" hidden data-ja="0より大きい半角の数値を入力してください。小数点にはピリオドを使います。">Enter a positive number using a decimal point if needed.</p></div>
+<div class="field"><label for="audio" data-ja="抽出後の音声サイズ">Extracted audio size</label><div class="unit-field"><input id="audio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="audio-unit audio-hint audio-error decimal-hint"><span id="audio-unit">MiB</span></div><p class="error" id="audio-error" hidden data-ja="0より大きい半角の数値を入力してください。小数点にはピリオドを使います。">Enter a positive number using a decimal point if needed.</p><p class="hint" id="audio-hint" data-ja="不明でも大丈夫です。空欄にしてください。動画のサイズから推定せず、音声の抽出も行いません。">It's normal not to know this. Leave it blank. Audio is never extracted or estimated from video size.</p></div>
+<p class="hint" id="decimal-hint" data-ja="小数も入力できます（例 180.001）。空欄の項目は未確認になります。">Decimals are welcome, including 180.001. Blank fields stay pending.</p>
+</section>
+<section class="panel results" aria-labelledby="results-title">
+<div class="section-head"><h2 id="results-title"><span class="index" aria-hidden="true">02</span><span data-ja="上限との比較">Limit check</span></h2><span class="plan-tag" id="plan"></span></div>
+<div class="check" id="size-row" data-state="pending"><div class="row-head"><h3 id="size-name" data-ja="動画サイズ">Video size</h3><span class="badge" id="size-status"></span></div><div class="reading"><span class="measure" id="size-value">—</span><span class="cap" id="size-cap"></span></div><div class="track"><meter id="size-meter" min="0" max="100" value="0" aria-labelledby="size-name" aria-describedby="size-status size-cap" hidden></meter></div></div>
+<div class="check" id="seconds-row" data-state="pending"><div class="row-head"><h3 id="seconds-name" data-ja="動画の長さ">Clip duration</h3><span class="badge" id="seconds-status"></span></div><div class="reading"><span class="measure" id="seconds-value">—</span><span class="cap" id="seconds-cap"></span></div><div class="track"><meter id="seconds-meter" min="0" max="180" value="0" aria-labelledby="seconds-name" aria-describedby="seconds-status seconds-cap" hidden></meter></div></div>
+<div class="check" id="audio-row" data-state="pending"><div class="row-head"><h3 id="audio-name" data-ja="抽出後の音声サイズ">Extracted audio</h3><span class="badge" id="audio-status"></span></div><div class="reading"><span class="measure" id="audio-value">—</span><span class="cap" id="audio-cap"></span></div><div class="track"><meter id="audio-meter" min="0" max="10" value="0" aria-labelledby="audio-name" aria-describedby="audio-status audio-cap" hidden></meter></div></div>
+<div id="summary" role="status" aria-live="polite" aria-atomic="true" data-state="pending"><h3 id="summary-title"></h3><p id="summary-detail"></p></div>
+<p class="hint" data-ja="上限と同じ値は範囲内です。比較する前に数値を丸めることはありません。">Each limit is inclusive. Values are compared without rounding.</p>
+</section>
+</div>
+<section class="examples" aria-labelledby="examples-title">
+<div><h2 id="examples-title" data-ja="ゲストの例を試す">Try the Guest examples</h2><p class="hint" data-ja="例を選ぶと入力内容が置き換わります。利用区分を変えて比較してみましょう。">Replace the measurements, then switch tiers to compare.</p></div>
+<div class="example-group">
+<button class="example" type="button" id="long-demo"><span><strong data-ja="小さくても長すぎる動画">Small, but too long</strong><small data-ja="8 MiB · 181秒 · 音声は不明">8 MiB · 181 s · audio unknown</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+<button class="example" type="button" id="large-demo"><span><strong data-ja="短くても大きすぎる動画">Short, but too large</strong><small data-ja="101 MiB · 60秒 · 音声は不明">101 MiB · 60 s · audio unknown</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h5"/></svg></button>
+</div>
+</section>
+<noscript><p>Enable JavaScript to compare measurements locally. / 端末内で比較するには JavaScript を有効にしてください。</p></noscript>
+</main>
+<footer>
+<div><p><strong data-ja="1 MiB = 1,048,576 バイト">1 MiB = 1,048,576 bytes</strong></p><p data-ja="VoiceHue では MB と表示されます。このワークシートでは、2進単位であることを明確にするため MiB と表記しています。">VoiceHue displays MB. This worksheet uses MiB to make the binary unit explicit.</p></div>
+<div><p><strong data-ja="VoiceHue ウェブ版の動画文字起こし上限 · 2026年12月13日確認">VoiceHue web video transcription limits · Checked 13 Dec 2026</strong></p><p data-ja="最新の条件は実際のエディターでご確認ください。この練習用シートでは、API、1日の残り利用枠、アカウントの利用資格、形式、コーデック、料金は確認できません。文字起こしは行わず、処理の成功も保証しません。">The live editor is authoritative. This teaching worksheet doesn't check API limits, daily balance, account eligibility, format, codec or cost. It generates no transcript and makes no guarantees.</p></div>
+</footer>
+<script id="limits">
+const CLIP_LIMITS = Object.freeze({
+  guest: Object.freeze({size:100,seconds:180,audio:10}),
+  free: Object.freeze({size:250,seconds:600,audio:20})
+});
+function checkClip(input, tier) {
+  const caps = tier === 'guest' || tier === 'free' ? CLIP_LIMITS[tier] : null;
+  function compare(value, cap) {
+    if (!caps) return 'invalid';
+    if (value === undefined) return 'pending';
+    if (typeof value === 'number') {
+      if (!Number.isFinite(value) || value <= 0) return 'invalid';
+      return value > cap ? 'over' : 'within';
+    }
+    if (typeof value !== 'string') return 'invalid';
+    const raw = value.trim();
+    if (raw === '') return 'pending';
+    if (!/^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/.test(raw)) return 'invalid';
+    const numeric = Number(raw);
+    if (!Number.isFinite(numeric) || numeric <= 0) return 'invalid';
+    const parts = raw.split('.');
+    const whole = parts[0].replace(/^0+/, '') || '0';
+    const limit = String(cap);
+    if (whole.length !== limit.length) return whole.length > limit.length ? 'over' : 'within';
+    if (whole !== limit) return whole > limit ? 'over' : 'within';
+    return /[1-9]/.test(parts[1] || '') ? 'over' : 'within';
+  }
+  const checks = {};
+  for (const key of ['size','seconds','audio']) {
+    checks[key] = compare(input && typeof input === 'object' ? input[key] : null, caps && caps[key]);
+  }
+  const values = Object.values(checks);
+  const state = values.includes('over') ? 'over' : values.includes('invalid') ? 'invalid' : values.includes('pending') ? 'pending' : 'within';
+  return {state,checks};
+}
+</script>
+<script id="application">
+(function () {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const keys = ['size','seconds','audio'];
+  const fields = {size:byId('size'),seconds:byId('seconds'),audio:byId('audio')};
+  const picker = byId('file');
+  const tier = byId('tier');
+  const translated = Array.from(document.querySelectorAll('[data-ja]'), node => ({node,en:node.textContent,ja:node.dataset.ja}));
+  const words = {
+    en:{
+      title:'Will this clip fit? · VoiceHue',
+      statuses:{pending:'Pending',invalid:'Invalid value',over:'Over limit',within:'Within limit'},
+      headlines:{pending:'More information needed',invalid:'Check your entries',over:'A limit is exceeded',within:'Within measured limits only'},
+      names:{size:'video size',seconds:'clip duration',audio:'extracted audio size'},
+      fixes:{size:'Reduce the video size to',seconds:'Shorten the clip to',audio:'Reduce the extracted audio size to'},
+      file:{idle:'',reading:'Reading duration locally…',ready:'Video size and duration filled in. Audio size is still yours to enter.',unavailable:'Duration unavailable. Enter it manually.',timeout:'Reading timed out. Enter the duration manually.',manual:'Using your manually entered duration.',empty:'This file is empty. Choose another video or enter its measurements.',stopped:'Reading stopped. Enter the duration manually.'},
+      cap:'Limit',seconds:'s',bad:'Invalid',all:'All three measurements are within the selected limits. The live editor confirms whether your clip can be processed.',start:'Enter a video size, duration or extracted audio size to begin.',missing:'Still unknown',correct:'Correct these entries',join:', ',end:'.',atMost:' or less.'
+    },
+    ja:{
+      title:'この動画、上限内に収まる？ · VoiceHue',
+      statuses:{pending:'未確認',invalid:'入力エラー',over:'上限超過',within:'上限内'},
+      headlines:{pending:'未確認の項目があります',invalid:'入力内容を確認してください',over:'上限を超えています',within:'入力した3項目は上限内です'},
+      names:{size:'動画サイズ',seconds:'動画の長さ',audio:'抽出後の音声サイズ'},
+      fixes:{size:'動画サイズを',seconds:'動画の長さを',audio:'抽出後の音声サイズを'},
+      file:{idle:'',reading:'端末内で再生時間を読み取っています…',ready:'動画サイズと再生時間を入力しました。音声サイズはわかる場合のみ入力してください。',unavailable:'再生時間を取得できませんでした。手入力してください。',timeout:'読み取りがタイムアウトしました。再生時間を手入力してください。',manual:'手入力した再生時間を使用します。',empty:'空のファイルです。別の動画を選ぶか、数値を手入力してください。',stopped:'読み取りを中止しました。再生時間を手入力してください。'},
+      cap:'上限',seconds:'秒',bad:'入力エラー',all:'選択した区分の3つの上限に収まっています。実際に処理できるかどうかはエディターでご確認ください。',start:'動画サイズ、動画の長さ、抽出後の音声サイズのうち、わかるものを入力してください。',missing:'未確認の項目',correct:'修正が必要な項目',join:'、',end:'。',atMost:'以下にしてください。'
+    }
+  };
+  let language = 'en';
+  let fileMessage = 'idle';
+  let active = null;
+  function showFileMessage(key) {
+    fileMessage = key;
+    const status = byId('file-status');
+    status.textContent = words[language].file[key];
+    status.dataset.error = String(['unavailable','timeout','empty'].includes(key));
+  }
+  function unit(key) { return key === 'seconds' ? words[language].seconds : 'MiB'; }
+  function measurement(value,key) {
+    return String(value) + (language === 'ja' && key === 'seconds' ? '' : ' ') + unit(key);
+  }
+  function render() {
+    const t = words[language];
+    const input = {size:fields.size.value,seconds:fields.seconds.value,audio:fields.audio.value};
+    const result = checkClip(input,tier.value);
+    const caps = CLIP_LIMITS[tier.value];
+    byId('plan').textContent = tier.options[tier.selectedIndex].textContent;
+    for (const key of keys) {
+      const state = result.checks[key];
+      const known = state === 'over' || state === 'within';
+      const raw = input[key].trim();
+      const label = known ? measurement(raw,key) : state === 'invalid' ? t.bad : '—';
+      const cap = measurement(caps[key],key);
+      byId(key+'-row').dataset.state = state;
+      byId(key+'-status').textContent = t.statuses[state];
+      byId(key+'-value').textContent = label;
+      byId(key+'-cap').textContent = t.cap + ' ' + cap;
+      fields[key].setAttribute('aria-invalid',String(state === 'invalid'));
+      byId(key+'-error').hidden = state !== 'invalid';
+      const meter = byId(key+'-meter');
+      meter.hidden = !known;
+      meter.max = caps[key];
+      meter.value = known ? Math.min(Number(raw),caps[key]) : 0;
+      meter.setAttribute('aria-valuetext',label + ' / ' + cap + ' · ' + t.statuses[state]);
+    }
+    const matching = state => keys.filter(key => result.checks[key] === state);
+    const pending = matching('pending');
+    const invalid = matching('invalid');
+    const messages = [];
+    const list = (heading,items) => heading + (language === 'ja' ? '：' : ': ') + items.map(key => t.names[key]).join(t.join) + t.end;
+    for (const key of matching('over')) {
+      messages.push(t.fixes[key] + (language === 'ja' ? '' : ' ') + measurement(caps[key],key) + t.atMost);
+    }
+    if (invalid.length) messages.push(list(t.correct,invalid));
+    if (pending.length === 3) messages.push(t.start);
+    else if (pending.length) messages.push(list(t.missing,pending));
+    if (result.state === 'within') messages.push(t.all);
+    byId('summary').dataset.state = result.state;
+    byId('summary-title').textContent = t.headlines[result.state];
+    byId('summary-detail').textContent = messages.join(language === 'ja' ? '' : ' ');
+  }
+  function setLanguage(next) {
+    language = next;
+    document.documentElement.lang = next;
+    document.title = words[next].title;
+    for (const entry of translated) entry.node.textContent = entry[next];
+    for (const code of ['en','ja']) byId(code).setAttribute('aria-pressed',String(code === next));
+    showFileMessage(fileMessage);
+    render();
+  }
+  function release() {
+    const job = active;
+    active = null;
+    if (!job) return;
+    window.clearTimeout(job.timer);
+    job.video.onloadedmetadata = null;
+    job.video.onerror = null;
+    if (job.url) URL.revokeObjectURL(job.url);
+    job.video.removeAttribute('src');
+    try { job.video.load(); } catch (_) { /* Detached media may already be inactive. */ }
+  }
+  function decimalNumber(value) {
+    const text = String(value);
+    if (!/[eE]/.test(text)) return text;
+    const parts = text.toLowerCase().split('e');
+    const digits = parts[0].replace('.','');
+    const point = parts[0].split('.')[0].length + Number(parts[1]);
+    if (point <= 0) return '0.' + '0'.repeat(-point) + digits;
+    if (point >= digits.length) return digits + '0'.repeat(point - digits.length);
+    return digits.slice(0,point) + '.' + digits.slice(point);
+  }
+  function readFile(file) {
+    release();
+    for (const key of keys) fields[key].value = '';
+    showFileMessage('idle');
+    if (!file) { render(); return; }
+    // Every byte is an exact multiple of 2^-20 MiB, requiring at most 20 decimal places.
+    fields.size.value = (file.size / 1048576).toFixed(20).replace(/0+$/,'').replace(/\.$/,'');
+    if (file.size === 0) { showFileMessage('empty'); render(); return; }
+    render();
+    const video = document.createElement('video');
+    const job = {video,url:null,timer:null};
+    active = job;
+    function finish(message,duration) {
+      if (active !== job) return;
+      release();
+      if (duration !== undefined && fields.seconds.value === '') fields.seconds.value = decimalNumber(duration);
+      showFileMessage(message);
+      render();
+    }
+    try {
+      video.preload = 'metadata';
+      video.autoplay = false;
+      video.onloadedmetadata = function () {
+        if (active !== job) return;
+        const duration = video.duration;
+        if (Number.isFinite(duration) && duration > 0) finish('ready',duration);
+        else finish('unavailable');
+      };
+      video.onerror = () => finish('unavailable');
+      showFileMessage('reading');
+      job.timer = window.setTimeout(() => finish('timeout'),8500);
+      job.url = URL.createObjectURL(file);
+      video.src = job.url;
+    } catch (_) { finish('unavailable'); }
+  }
+  function fill(size,seconds,example) {
+    release();
+    picker.value = '';
+    tier.value = 'guest';
+    fields.size.value = size;
+    fields.seconds.value = seconds;
+    fields.audio.value = '';
+    showFileMessage('idle');
+    render();
+    if (example) fields.size.focus();
+  }
+  picker.addEventListener('change',function () {
+    const file = picker.files && picker.files[0];
+    picker.value = '';
+    readFile(file);
+  });
+  for (const key of keys) fields[key].addEventListener('input',function () {
+    if (key === 'seconds' && active) { release(); showFileMessage('manual'); }
+    else if (!active && fileMessage !== 'idle') showFileMessage('idle');
+    render();
+  });
+  tier.addEventListener('change',render);
+  byId('en').addEventListener('click',() => setLanguage('en'));
+  byId('ja').addEventListener('click',() => setLanguage('ja'));
+  byId('reset').addEventListener('click',() => fill('','',false));
+  byId('long-demo').addEventListener('click',() => fill('8','181',true));
+  byId('large-demo').addEventListener('click',() => fill('101','60',true));
+  window.addEventListener('pagehide',function () {
+    if (active) { release(); showFileMessage('stopped'); }
+    picker.value = '';
+  });
+  render();
+})();
+</script>
+</body>
+</html>

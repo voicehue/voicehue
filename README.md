@@ -24,7 +24,7 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 ## On the website
 
 - For standard cloud voices, guests can convert up to 1,000 characters at a time and 2,000 a day. A signed-in free account can convert up to 3,000 at a time and 6,000 a day. Shared limits can also apply.
-- Browse the [voice library](https://voicehue.com/voices) to check the available languages and whether a voice is Standard or Premium. Eligible accounts share their daily Premium trial across the website and API.
+- Browse the [voice library](https://voicehue.com/voices) to check the available languages and whether a voice is Standard or Premium. When available, the guest Premium trial allows up to 200 characters in total or 3 requests per UTC day, whichever limit you reach first. Eligible accounts share their daily Premium trial across the website and API.
 - The document reader opens the original file in your browser. Cloud synthesis sends passages of text, sometimes ahead of playback. Audio may be cached. Audio and excerpts can appear in your history, including cloud history on eligible accounts.
 - Adjustable speed, a pronunciation list for names and acronyms, MP3 download.
 - [AI dialogue generator](https://voicehue.com/ai-dialogue-generator): give each line its own voice and get one audio file.
@@ -71,6 +71,8 @@ For server metadata, see the [official MCP Registry entry for VoiceHue 1.1.0](ht
 [Measure the pause between speakers](examples/dialogue-pauses/) with a Python script that checks five tone-only WAV files without an API key. [Listen to the examples](https://voicehue.com/guides/pause-between-dialogue-speakers) to hear how changing **Pause after** from the 400 ms default to 1.5 s lengthens the gap between speakers.
 
 Run a [JavaScript check for Turkish station names](examples/turkish-names/) before recording an announcement. Test six timetable labels offline, including İZMİR and IĞDIR.
+
+[Check a video before transcription](examples/video-check/) locally without uploading it and see why an 8 MiB clip can be too long and a 60-second clip can be too large ([日本語](examples/video-check/README.ja.md)).
 
 ## Agent Skill (voicehue-tts)
 
