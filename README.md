@@ -74,6 +74,8 @@ Run a [JavaScript check for Turkish station names](examples/turkish-names/) befo
 
 [Check a video before transcription](examples/video-check/) locally without uploading it and see why an 8 MiB clip can be too long and a 60-second clip can be too large ([日本語](examples/video-check/README.ja.md)).
 
+[Turn podcast subtitle gaps into a review list](examples/n8n-transcript/) with a manual n8n workflow that reads SRT timestamps and requires no API key ([Português do Brasil](examples/n8n-transcript/README.pt-BR.md)).
+
 ## Agent Skill (voicehue-tts)
 
 Use the [VoiceHue skill](skills/voicehue-tts/) to turn a script into MP3 or WAV, transcribe a recording, translate subtitles or dub audio. You can [inspect the files](skills/voicehue-tts/SKILL.md) or follow the [setup guide](https://voicehue.com/developers#agent-skill).

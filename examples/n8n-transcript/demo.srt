@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:02,000
+[Lia] Que som é esse, Beto?
+
+2
+00:00:02,100 --> 00:00:04,000
+[Beto] Qual é a resposta?
+
+3
+00:00:05,199 --> 00:00:07,000
+[Lia] Vou repetir.
+Presta atenção!
+
+4
+00:00:08,200 --> 00:00:10,000
+[Beto] É o som da chuva!
+
+5
+00:00:10,200 --> 00:00:12,000
+[Lia] Acertou! 1 ponto pra você.
+
+6
+00:00:18,000 --> 00:00:20,000
+[Beto] Cadê meu guarda-chuva?

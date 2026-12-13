@@ -1,0 +1,93 @@
+{
+  "name": "Map podcast pauses from SRT",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "9ca49b17-612c-48dc-a56b-57450ad66981",
+      "name": "Start here",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "notes": "Manual use only. Execution data may persist in n8n.",
+      "notesInFlow": true
+    },
+    {
+      "id": "ed33b228-26c1-4f51-805f-791f533f0fa2",
+      "name": "Paste SRT and choose gap",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ab577c86-0079-42be-b7ff-3ec97ac3518b",
+              "name": "srt",
+              "value": "1\n00:00:00,000 --> 00:00:02,000\n[Lia] Que som é esse, Beto?\n\n2\n00:00:02,100 --> 00:00:04,000\n[Beto] Qual é a resposta?\n\n3\n00:00:05,199 --> 00:00:07,000\n[Lia] Vou repetir.\nPresta atenção!\n\n4\n00:00:08,200 --> 00:00:10,000\n[Beto] É o som da chuva!\n\n5\n00:00:10,200 --> 00:00:12,000\n[Lia] Acertou! 1 ponto pra você.\n\n6\n00:00:18,000 --> 00:00:20,000\n[Beto] Cadê meu guarda-chuva?\n",
+              "type": "string"
+            },
+            {
+              "id": "b97aad75-409f-4ea8-893f-72cb907b204c",
+              "name": "breakMs",
+              "value": 1200,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Use synthetic SRT in a fixed field, never an expression. Set breakMs in milliseconds.",
+      "notesInFlow": true
+    },
+    {
+      "id": "f5e065cf-d304-46d8-962e-8ee114244549",
+      "name": "Index listening ranges",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function indexCues(srt, breakMs = 1200) {\n  if (typeof srt !== 'string') throw new Error('SRT input must be a string.');\n  if (srt.length > 500000) throw new Error('SRT input exceeds 500000 UTF-16 units.');\n  if (!Number.isInteger(breakMs) || breakMs < 1 || breakMs > 60000) {\n    throw new Error('breakMs must be an integer from 1 to 60000.');\n  }\n\n  const lines = srt.replace(/^\\uFEFF/, '').replace(/\\r\\n?/g, '\\n').split('\\n');\n  const blank = /^[ \\t]*$/;\n  const timing = /^(\\d{2}):([0-5]\\d):([0-5]\\d),(\\d{3})[ \\t]*-->[ \\t]*(\\d{2}):([0-5]\\d):([0-5]\\d),(\\d{3})$/;\n  const groups = [];\n  let i = 0;\n  let block = 0;\n  let previousId = 0;\n  let group;\n  let body = [];\n\n  function fail(message) {\n    throw new Error(`Block ${block}: ${message}`);\n  }\n\n  function milliseconds(match, offset) {\n    return Number(match[offset]) * 3600000 + Number(match[offset + 1]) * 60000\n      + Number(match[offset + 2]) * 1000 + Number(match[offset + 3]);\n  }\n\n  while (i < lines.length) {\n    while (i < lines.length && blank.test(lines[i])) i++;\n    if (i === lines.length) break;\n    block++;\n    if (block > 5000) fail('SRT input exceeds 5000 cues.');\n\n    const idLine = lines[i++];\n    if (!/^\\d+$/.test(idLine)) fail('Expected a numeric cue ID.');\n    const id = Number(idLine);\n    if (!Number.isSafeInteger(id) || id < 1) fail('Cue ID must be a positive safe integer.');\n    if (id <= previousId) fail('Cue IDs must be strictly increasing.');\n    previousId = id;\n\n    const match = i < lines.length && timing.exec(lines[i++]);\n    if (!match) fail('Missing or invalid timing line.');\n    const startMs = milliseconds(match, 1);\n    const endMs = milliseconds(match, 5);\n    if (endMs <= startMs) fail('Cue duration must be positive.');\n    const gap = group ? startMs - group.endMs : null;\n    if (gap !== null && gap < 0) fail('Cues overlap or are out of order.');\n    if (i === lines.length || blank.test(lines[i])) fail('Missing cue text.');\n\n    if (!group || gap >= breakMs) {\n      if (group) group.text = body.join('\\n');\n      group = { startMs, endMs, gapBeforeMs: gap, ids: [], text: '' };\n      groups.push(group);\n      body = [];\n    }\n    group.endMs = endMs;\n    group.ids.push(id);\n    while (i < lines.length && !blank.test(lines[i])) {\n      const line = lines[i++];\n      if (line.includes('-->')) fail('Unexpected timing arrow in cue text.');\n      body.push(line);\n    }\n  }\n\n  if (!group) throw new Error('SRT input contains no cues.');\n  group.text = body.join('\\n');\n  return groups;\n}\n\nconst items = $input.all();\nif (items.length !== 1) throw new Error('Expected exactly one input item.');\nconst json = items[0]?.json;\nif (typeof json?.srt !== 'string') throw new Error('srt must be a string.');\nif (!Number.isInteger(json.breakMs)) throw new Error('breakMs must be an integer.');\nreturn indexCues(json.srt, json.breakMs).map(group => ({\n  json: group,\n  pairedItem: { item: 0 },\n}));"
+      },
+      "notes": "Starts a range when gap >= breakMs. Stops on overlaps. No audio or speech service.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Start here": {
+      "main": [
+        [
+          {
+            "node": "Paste SRT and choose gap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paste SRT and choose gap": {
+      "main": [
+        [
+          {
+            "node": "Index listening ranges",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
