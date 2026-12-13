@@ -58,7 +58,11 @@ curl https://voicehue.com/v1/audio/speech \
 
 More in [`examples/`](examples): [Python](examples/python/speech.py), [Node.js](examples/node/speech.mjs), [curl](examples/curl/speech.sh) and [MCP client config](examples/mcp/README.md).
 
+The [VoiceHue Python Gist](https://gist.github.com/voicehue/59704e6142dcddd1feec770a3acb4a84) filters public voices by exact locale tag and identifies generic language fallbacks without an API key or speech generation.
+
 With Node 20 or newer, run `node examples/mcp/discover.mjs` without an API key to check the public tool catalogue.
+
+For server metadata, see the [official MCP Registry entry for VoiceHue 1.1.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.voicehue%2Fvoicehue/versions/1.1.0), published December 13, 2026.
 
 [Compare SRT and WebVTT timing](examples/subtitle-timing/) offline with Python. The Spanish walkthrough explains [por qué falta una línea en un SRT bilingüe](examples/subtitle-timing/bilingual/).
 
