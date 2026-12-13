@@ -23,6 +23,8 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 
 ## On the website
 
+Explore [listening checks in eight languages](examples/listen-checks/README.md) with five pairs of synthetic M4A samples for transcription and speaking practice.
+
 Try the [Night market workshop](examples/night-market/README.md) to check whether listeners hear Gate 4 or Gate 14 in a spoken announcement.
 
 Practice inference in English with [The blue scarf](examples/listen-first/scarf.md) or compare two synthetic French audio samples in the [French museum guide](examples/listen-first/).
