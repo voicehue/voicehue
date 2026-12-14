@@ -1,0 +1,8 @@
+id,file,page,voice,line,readback,sha256
+A,take-a.mp3,/text-to-speech/polish,Marek,Poproszę dwanaście biletów do Krakowa.,Poproszę 12 biletów do Krakowa.,5de960413191945c92cafb30aa535df1c67b8130ef3ea8d058f7460a2cc29cf5
+B,take-b.mp3,/text-to-speech/polish,Marek,Poproszę dwadzieścia dwa bilety do Krakowa.,Poproszę 22 bilety do Krakowa.,999d1277693be829bc4adf9cf92192ebacaacffba681b22edd0dffd655c7cde9
+C,take-c.mp3,/text-to-speech/polish,Marek,Poproszę dwa bilety do Krakowa.,Poproszę dwa bilety do Krakowa.,2d31b986542077ddedfaaeac038ce0cb113114f8625cade3bdb16fbc88544a72
+D,take-d.mp3,/text-to-speech/vietnamese,Thu Hà,Xe đi Huế khởi hành lúc bảy giờ năm mươi phút.,Xe đi Huế khởi hành lúc 7 giờ 50 phút.,d8b4a1a056836a5ae232a47ab48cd3d83c0a6c483c9a0bf5a4bbe47eba43852d
+E,take-e.mp3,/text-to-speech/vietnamese,Thu Hà,Xe đi Huế khởi hành lúc bảy giờ mười lăm phút.,Xe đi Huế khởi hành lúc 7 giờ 15 phút.,b86911f65caf298102d511724ad361d80e65600525d3f0b344e870bcc3c2f717
+F,take-f.mp3,/text-to-speech/russian,Artyom,Все билеты на утренний поезд проданы.,Все билеты на утренний поезд проданы.,392302d7d56396799d225e8302bfe37cea0e4d4e4b36e6efaa2610935422f811
+G,take-g.mp3,/text-to-speech/russian,Artyom,Всё готово к отправлению поезда.,Все готово к отправлению поезда.,7e7bf3a85db7306f42c2f94a3bf3f019173de845dd0a3ad9e2e5358331c9b1f5
