@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table for two? · VoiceHue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf3e1;color:#17273b;font:1.1rem/1.55 system-ui,sans-serif;border-top:10px solid #aa371f}main{max-width:36rem;margin:6vh auto;padding:0 1.2rem}header{display:flex;justify-content:space-between;font-weight:700;color:#92331d}h1{font:700 clamp(2rem,8vw,3.6rem)/1.1 Georgia,serif;margin:1em 0 .35em}progress{accent-color:#a83823;width:100%;height:.7rem}button{font:inherit;font-weight:700;padding:.85em .4em;cursor:pointer;border:2px solid #182939;border-radius:.45em;background:transparent;color:#182939;min-width:0}button:disabled{opacity:.47;cursor:auto}button:enabled:hover{background:#f2c5ad;color:#17273b}button:focus-visible{outline:4px solid #107585;outline-offset:3px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}#play,#next{width:100%;margin:1rem 0;background:#152a3e;color:#fff}#next{background:#a53722;border-color:#a53722}#feedback{min-height:4.6em;margin:1.15rem 0 0;font-weight:600}small{display:block;border-top:1px solid #bea988;padding-top:1em;margin-top:1em}a{color:#96331c}
+</style>
+<main>
+<header><span>VoiceHue</span><span>日本語 · Listening</span></header>
+<h1>Table for two?</h1>
+<p>You're hosting a ramen shop. Listen to each guest and choose how many seats to set. A party size can repeat.</p>
+<div id="count"></div>
+<progress value="0" max="6" aria-label="Completed questions"></progress>
+<button id="play">▶ Listen</button>
+<section aria-label="Party size"><button disabled>1 seat</button><button disabled>2 seats</button><button disabled>3 seats</button></section>
+<p id="feedback" role="status"></p>
+<button id="next" hidden>Next guest →</button>
+<small>Six rounds with synthetic speech by Satoru. Replays are free of score penalties. No microphone or network needed. To make another example online, try <a href="https://voicehue.com/text-to-speech/japanese?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=counter_ja">Japanese text to speech</a>.</small>
+</main>
+<script>
+const get = s => document.querySelector(s)
+const play = get('#play'), next = get('#next'), feedback = get('#feedback')
+const choices = Array.from(document.querySelectorAll('section button'))
+const clips = [['C.mp3','一人です。','hitori desu'],['A.mp3','二人です。','futari desu'],['B.mp3','三人です。','san-nin desu']]
+let total = 0, score = 0, answer, locked, player
+function round(){
+  if(player) player.pause()
+  if(total===6) total = score = 0
+  answer = Math.floor(Math.random()*3)
+  player = new Audio(clips[answer][0])
+  locked = false
+  choices.forEach(b=>b.disabled=true)
+  feedback.textContent = ''
+  play.textContent = '▶ Listen'
+  next.hidden = true
+  get('#count').textContent = 'Guest '+(total+1)+' of 6 · '+score+' correct'
+  get('progress').value = total
+}
+play.onclick = async () => {
+  const current = player
+  try {
+    current.currentTime = 0
+    await current.play()
+    if (player!==current) return
+    play.textContent = '↻ Replay'
+    if (!locked) {
+      feedback.textContent = 'How many seats?'
+      choices.forEach(b=>b.disabled=false)
+    }
+  } catch {
+    if(player===current && !locked) feedback.textContent='Could not play the clip. Keep A.mp3, B.mp3 and C.mp3 beside quiz.html and try again.'
+  }
+}
+choices.forEach((b,i)=>b.onclick=()=>{
+  if (locked || b.disabled) return
+  locked = true
+  choices.forEach(x=>x.disabled=true)
+  total++
+  if (i===answer) score++
+  get('progress').value=total
+  feedback.textContent=(i===answer?'Correct! ':'Listen again. ')+clips[answer][1]+' '+clips[answer][2]+' — '+(answer+1)+(answer?' seats.':' seat.')
+  get('#count').textContent=total+' of 6 complete · '+score+' correct'
+  next.textContent=total===6?'Play again':'Next guest →'
+  next.hidden=false
+  next.focus()
+})
+next.onclick=()=>{round();play.focus()}
+round()
+</script>
+</html>

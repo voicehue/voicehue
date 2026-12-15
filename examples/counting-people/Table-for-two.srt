@@ -1,0 +1,35 @@
+1
+00:00:00,120 --> 00:00:03,916
+Table for two in Japan? Which answer gets you two seats?
+
+2
+00:00:04,276 --> 00:00:05,062
+一人です。
+
+3
+00:00:05,732 --> 00:00:06,546
+二人です。
+
+4
+00:00:07,746 --> 00:00:10,465
+The second one. Listen for the first sound.
+
+5
+00:00:10,775 --> 00:00:11,560
+一人です。
+
+6
+00:00:12,010 --> 00:00:12,824
+二人です。
+
+7
+00:00:13,244 --> 00:00:15,681
+One more guest arrives. What changes?
+
+8
+00:00:16,331 --> 00:00:17,246
+三人です。
+
+9
+00:00:17,796 --> 00:00:21,811
+For three people, the ending switches to nin. Try it at your own speed.
