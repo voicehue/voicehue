@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:03,750
+Stap in de trein naar Utrecht.
+Einsteigen
+
+2
+00:00:03,750 --> 00:00:08,250
+Stap in Utrecht over op de trein naar Arnhem.
+B   /   Wo musst du umsteigen?
+
+3
+00:00:08,250 --> 00:00:12,500
+Utrecht oder Arnhem?
+Achte auf „in“ und „naar“.
+
+4
+00:00:12,500 --> 00:00:16,250
+Stap in Utrecht over op de trein naar Arnhem.
+Weiter nach Arnheim
+
+5
+00:00:16,250 --> 00:00:20,250
+Stap uit in Arnhem.
+Ausstieg in Arnheim

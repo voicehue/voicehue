@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:03,500
+Le billet est sur la table.
+
+2
+00:00:03,500 --> 00:00:08,000
+Maintenant, le billet est sous la table.
