@@ -1,0 +1,4 @@
+clip,requested_rooms,month,day,local_time,customer_number,request_status
+question.mp3,15,06,08,,,clarification_needed
+hotel.mp3,15,06,08,,,details_read_back
+workshop.mp3,,05,30,09:30,13,requested

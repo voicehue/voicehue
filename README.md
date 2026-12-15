@@ -23,6 +23,8 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 
 ## On the website
 
+Try [Fifteen or fifty?](examples/phone-numbers/README.md) with three short audio clips, a captioned video and a CSV answer key for testing transcript summaries.
+
 Play [Table for two?](examples/counting-people/README.md), a Japanese restaurant listening exercise with three audio samples, an offline quiz and a captioned video.
 
 Explore [listening checks in eight languages](examples/listen-checks/README.md) with five pairs of synthetic M4A samples for transcription and speaking practice.
