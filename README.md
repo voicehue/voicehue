@@ -23,6 +23,8 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 
 ## On the website
 
+[Find the change](examples/listening-puzzles/README.md) is an offline quiz with six audio clips in Mandarin, Spanish and Turkish.
+
 [Which detail changed?](examples/listening-notes/README.md) includes a Korean calendar correction, a German listening test and a Mandarin science story with voice tracks.
 
 [One ticket, four listening tests](examples/travel-listening/README.md) pairs French and English video exports with Hindi clock exercises and a Dutch journey in German.

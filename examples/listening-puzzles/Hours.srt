@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:04,250
+La tienda abre de lunes a sábado.
+
+2
+00:00:04,250 --> 00:00:10,000
+La tienda abre de lunes a viernes, excepto el miércoles.
+
+3
+00:00:10,000 --> 00:00:13,000
+Welcher Laden hat am Mittwoch geöffnet?
+
+4
+00:00:13,000 --> 00:00:18,750
+La tienda abre de lunes a viernes, excepto el miércoles.
+
+5
+00:00:18,750 --> 00:00:22,250
+Am Sonntag sind beide geschlossen.
