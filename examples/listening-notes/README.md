@@ -54,3 +54,20 @@ Try this short passage without the pictures.
 > At breakfast, Leila found half a moon over the roof. She traced it on the back of an envelope. A week later, her little brother held the drawing up to the same window. “Where did the other half go?”
 
 Read it twice. In the first take, run the last question straight into the narration. In the second, leave a beat after “window.” Ask a listener who spoke and when the drawing was made. If the speaker is unclear, try “Her brother asked” before changing the voice. Use the [audiobook chapter guide](https://voicehue.com/use-cases/audiobook?utm_source=github&utm_medium=referral&utm_campaign=moon_narration_en) to audition a paragraph before committing to a full chapter.
+
+## Bonus exercise · 雨是日出前還是日出後停的？
+
+[聽中文原句](dawnA.mp3?raw=true) · [聽日文 A](japA.mp3?raw=true) · [聽日文 B](japB.mp3?raw=true)
+
+畫一條時間線，在中間標上「日出」。每聽一句，就在雨停的位置畫一個點。哪兩個點落在同一側？
+
+<details>
+<summary>核對時間順序</summary>
+
+「日出前，雨剛好停了。」和 A「日の出の前に、雨がやみました。」都先停雨。B「日の出の後に、雨がやみました。」先日出，後停雨。這裡只比較先後，日文省略了「剛好」的語氣。
+
+</details>
+
+[看圖解短片](Sunrise.mp4?raw=true) · [對照字幕](Sunrise.srt) · [用繁中 PDF 範例找原句](https://voicehue.com/zh-tw/pdf-to-speech?utm_source=github&utm_medium=referral&utm_campaign=dawn_pdf_tw) · [更換日語練習句](https://voicehue.com/zh-cn/text-to-speech/japanese?utm_source=github&utm_medium=referral&utm_campaign=dawn_order_ja)
+
+音訊為逐句合成，中文使用 Yingxia，日文使用悟。短片可以獨立播放。
