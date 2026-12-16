@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+I can see a ship. (Schiff)
+
+2
+00:00:03,000 --> 00:00:06,000
+I can see a sheep. (Schaf)
+
+3
+00:00:06,000 --> 00:00:10,000
+I can see a …
+
+4
+00:00:10,000 --> 00:00:13,000
+I can see a ship. (Schiff)
+
+5
+00:00:13,000 --> 00:00:17,000
+Bei „sheep“ liegt die Zunge höher.

@@ -23,6 +23,8 @@ VoiceHue turns text into natural-sounding speech. Paste your text, pick a voice,
 
 ## On the website
 
+[Which detail changed?](examples/listening-notes/README.md) includes a Korean calendar correction, a German listening test and a Mandarin science story with voice tracks.
+
 [One ticket, four listening tests](examples/travel-listening/README.md) pairs French and English video exports with Hindi clock exercises and a Dutch journey in German.
 
 Try [Fifteen or fifty?](examples/phone-numbers/README.md) with three short audio clips, a captioned video and a CSV answer key for testing transcript summaries.
