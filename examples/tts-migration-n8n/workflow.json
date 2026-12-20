@@ -1,0 +1,114 @@
+{
+  "name": "Check an HTTP speech migration before sending",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "199006ff-ccd6-4a2b-879e-3c8cb2402221",
+      "name": "Manual start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "notes": "No schedule. Only the preview runs until you connect the HTTP node.",
+      "notesInFlow": true
+    },
+    {
+      "id": "199006ff-ccd6-4a2b-879e-3c8cb2402222",
+      "name": "Preview one speech request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error(\"Expected exactly one input item\");\nreturn [{ json: {\n  model: \"voicehue-tts\",\n  voice: \"vh-s3-en-sarah\",\n  input: \"Delivery is due on Monday, before noon.\",\n  response_format: \"mp3\"\n} }];"
+      },
+      "notes": "Inspect this one fixed test sentence first. No credentials here.",
+      "notesInFlow": true
+    },
+    {
+      "id": "199006ff-ccd6-4a2b-879e-3c8cb2402223",
+      "name": "Send once after setup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://voicehue.com/v1/audio/speech",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "speech"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "notes": "Connect only after selecting a private Header Auth credential. A live run uses API allowance.",
+      "notesInFlow": true
+    },
+    {
+      "id": "199006ff-ccd6-4a2b-879e-3c8cb2402224",
+      "name": "Check MP3 metadata",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error(\"Expected one result\");\nconst file = items[0].binary?.speech;\nif (file?.mimeType?.split(\";\")[0].trim().toLowerCase() !== \"audio/mpeg\") {\n  throw new Error(\"Expected audio/mpeg in binary.speech\");\n}\nreturn items;"
+      },
+      "notes": "Check the Binary tab. Download and play to the last word.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Preview one speech request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send once after setup": {
+      "main": [
+        [
+          {
+            "node": "Check MP3 metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

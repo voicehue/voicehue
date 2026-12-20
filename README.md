@@ -64,6 +64,8 @@ After verifying your account, create a free API key in your [account dashboard](
 
 Using **Open WebUI**? [Check your Read Aloud settings before the January 2027 OpenAI TTS shutdown](examples/open-webui/). Run an offline check for the URL, engine, model and voice without sharing a key.
 
+For an HTTP speech migration, try the offline examples in [Python](examples/tts-migration-python/), [Node.js](examples/tts-migration-node/) or [n8n](examples/tts-migration-n8n/). Each starts with one invented sentence and keeps the live request opt-in.
+
 ### Quickstart
 
 ```bash
