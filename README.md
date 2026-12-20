@@ -62,6 +62,8 @@ Explore the [audio and PDF field notes](examples/field-notes/README.md) in Engli
 
 After verifying your account, create a free API key in your [account dashboard](https://voicehue.com/dashboard/keys). The standard API allowance is separate from the standard website allowance. Up to two free keys share 2,000 characters a day and 10,000 a month. Each key allows 10 requests per minute. Check the [developer documentation](https://voicehue.com/developers) for current limits.
 
+Using **Open WebUI**? [Check your Read Aloud settings before the January 2027 OpenAI TTS shutdown](examples/open-webui/). Run an offline check for the URL, engine, model and voice without sharing a key.
+
 ### Quickstart
 
 ```bash
