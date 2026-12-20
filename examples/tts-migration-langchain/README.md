@@ -6,6 +6,8 @@ We build VoiceHue. [OpenAI lists January 6, 2027](https://developers.openai.com/
 
 ## Try the chain offline
 
+[Run the offline Jupyter exercise](one-call/) to check interrupted streams, tool calls and HTTP 429 before adding credentials.
+
 Download [langchain_demo.py](langchain_demo.py), [test_chain.py](test_chain.py) and [requirements.txt](requirements.txt) into an empty directory. We used Python 3.13.13. From a macOS or Linux shell, run the following.
 
 ```sh
