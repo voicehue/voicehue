@@ -1,0 +1,35 @@
+{
+  "title": "Speak once",
+  "type": "http-request",
+  "method": "post",
+  "url": "https://voicehue.com/v1/audio/speech",
+  "authorization": {
+    "type": "api-key",
+    "config": {
+      "type": "bearer",
+      "api_key": "REPLACE_IN_PRIVATE_SETTINGS"
+    }
+  },
+  "headers": "",
+  "params": "",
+  "body": {
+    "type": "json",
+    "data": [
+      {
+        "type": "text",
+        "value": "{\"model\": \"voicehue-tts\", \"voice\": \"vh-s3-en-sarah\", \"input\": \"The meeting moved to Friday.\", \"response_format\": \"mp3\"}"
+      }
+    ]
+  },
+  "ssl_verify": true,
+  "timeout": {
+    "connect": 10,
+    "write": 10,
+    "read": 30
+  },
+  "retry_config": {
+    "retry_enabled": false,
+    "max_retries": 0,
+    "retry_interval": 0
+  }
+}

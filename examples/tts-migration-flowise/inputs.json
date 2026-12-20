@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "url": "https://voicehue.com/v1/audio/speech",
+  "headers": [],
+  "queryParams": [],
+  "bodyType": "json",
+  "body": "{\"model\": \"voicehue-tts\", \"voice\": \"vh-s3-en-sarah\", \"input\": \"The blue train stops at Riverside.\", \"response_format\": \"mp3\"}",
+  "responseType": "arraybuffer"
+}

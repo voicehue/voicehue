@@ -66,6 +66,8 @@ Using **Open WebUI**? [Check your Read Aloud settings before the January 2027 Op
 
 For an HTTP speech migration, try the offline examples in [Python](examples/tts-migration-python/), [Node.js](examples/tts-migration-node/) or [n8n](examples/tts-migration-n8n/). Each starts with one invented sentence and keeps the live request opt-in.
 
+Follow three live speech API tests at the node or chain level. [Dify / Graphon](examples/tts-migration-dify/) returns a file, [Flowise Agentflow V2](examples/tts-migration-flowise/) returns a buffer, and [LangChain](examples/tts-migration-langchain/) turns one final answer into an MP3.
+
 ### Quickstart
 
 ```bash
